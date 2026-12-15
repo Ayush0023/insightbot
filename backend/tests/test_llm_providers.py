@@ -145,3 +145,32 @@ def test_build_llm_switches_provider():
     assert build_llm(Settings(llm_provider="groq", groq_api_key="x")).name == "groq"
     assert build_llm(Settings(llm_provider="ollama")).name == "ollama"
     assert build_llm(Settings(llm_provider="gemini", gemini_api_key="x", llm_model="m")).model == "m"
+
+
+def test_groq_switches_model_when_not_found(monkeypatch):
+    import httpx
+
+    from app.llm import groq as groq_mod
+
+    calls = []
+
+    class Resp:
+        def __init__(self, status, data):
+            self.status_code, self._data, self.text = status, data, ""
+
+        def json(self):
+            return self._data
+
+    def fake_post(provider, url, *, json, headers, timeout, retries=2):
+        calls.append(json["model"])
+        if json["model"] == "llama-3.3-70b-versatile":
+            return Resp(404, {"error": {"type": "invalid_request_error", "message": "model does not exist"}})
+        return Resp(200, {"choices": [{"message": {"content": "hi"}}]})
+
+    monkeypatch.setattr(groq_mod, "post_json", fake_post)
+    monkeypatch.setattr(httpx, "get", lambda *a, **k: Resp(200, {"data": [
+        {"id": "whisper-large-v3"}, {"id": "openai/gpt-oss-120b"}, {"id": "llama-3.1-8b-instant"}]}))
+    p = groq_mod.GroqProvider("k")
+    assert p.generate("x") == "hi"
+    assert p.model == "openai/gpt-oss-120b"
+    assert calls == ["llama-3.3-70b-versatile", "openai/gpt-oss-120b"]
