@@ -103,7 +103,7 @@ docker compose up --build              # http://localhost:8000
 
 1. Open [Google AI Studio](https://aistudio.google.com/apikey) and sign in with a Google account.
 2. Click **Create API key** and copy it.
-3. Paste it in `backend/.env` as `GEMINI_API_KEY=...` and keep `LLM_PROVIDER=gemini`.
+3. Paste it in `backend/.env` as `GEMINI_API_KEY=...` (`LLM_PROVIDER=auto`, the default, uses it automatically).
 4. Run `python scripts/check_llm.py`. It lists the models your key can use and sends a test prompt.
 
 Keep the key only in `.env`. Never commit it or paste it anywhere public. `LLM_MODEL` can stay empty: the app picks the newest stable Flash model your key can use, so a renamed model doesn't break it. If the AI fails, the Settings window and `check_llm.py` show the reason (invalid key, region, quota, model not found) and how to fix it, and the app falls back to the rule-based writer so you still get an answer. To switch provider, set `LLM_PROVIDER=groq` (free key at console.groq.com) or `LLM_PROVIDER=ollama` (runs on your machine); no code changes.
@@ -132,10 +132,11 @@ InsightBot needs no database server: each upload is stored as a DuckDB file and 
 
 | Name | Value |
 |---|---|
-| `LLM_PROVIDER` | `offline` (default, no key needed). For real AI: `gemini` plus `GEMINI_API_KEY`, or `groq` plus `GROQ_API_KEY` |
+| `LLM_PROVIDER` | `auto` (default): Groq if `GROQ_API_KEY` is set, then the free Pollinations.ai API (no key), then offline rules |
+| `GROQ_API_KEY` | optional, free at console.groq.com. Add it in the Render dashboard only |
 | `MAX_UPLOAD_MB` | optional, e.g. `10` to keep memory low on the 512 MB instance |
 
-With no key, common questions are answered by the built-in rule-based SQL writer (it scores 20 of 20 on the sample eval), with charts, tables, SQL mode, the notebook and the dashboard all working; the self-correcting AI agent needs a key. Render sets `PORT` and `RENDER_EXTERNAL_HOSTNAME`; the app listens on `PORT` and allows the Render address for CORS.
+With no key, common questions are answered by the built-in rule-based SQL writer (it scores 20 of 20 on the sample eval), with charts, tables, SQL mode, the notebook and the dashboard all working; with the free Pollinations AI (no key) or a Groq key, the self-correcting AI agent answers harder questions, and it drops back to the rules whenever the AI is busy. Render sets `PORT` and `RENDER_EXTERNAL_HOSTNAME`; the app listens on `PORT` and allows the Render address for CORS.
 
 ## More free hosting options
 
@@ -144,7 +145,7 @@ The free tiers below need no card at the time of writing; check each site's curr
 **Option A: one service on Render (API + frontend)**
 1. Push the repo to GitHub.
 2. On render.com: New → Web Service → connect the repo → Runtime: Docker → Instance type: Free.
-3. Environment variables: `LLM_PROVIDER`, `GEMINI_API_KEY`. Render sets `PORT` itself.
+3. Environment variables: optionally `GROQ_API_KEY`. Render sets `PORT` itself.
 4. Free services sleep when idle, so the first request after a while is slow.
 
 **Option B: Hugging Face Spaces (Docker)**

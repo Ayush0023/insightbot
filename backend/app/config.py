@@ -16,14 +16,22 @@ class Settings(BaseSettings):
     data_dir: str = "./data"
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
-    # LLM provider: gemini | groq | ollama | offline (rule-based, no AI key) | fake (tests)
-    llm_provider: Literal["gemini", "groq", "ollama", "offline", "fake"] = "offline"
+    # LLM provider: auto | gemini | groq | pollinations | ollama | offline (rule-based, no AI) | fake (tests)
+    # auto (default) tries, per request: Groq (if GROQ_API_KEY is set) -> Gemini (if GEMINI_API_KEY is set)
+    # -> Pollinations (free, no key) -> offline rules. Any failure (bad key, quota, timeout, outage,
+    # unreadable answer) moves on to the next, so the app never stops working.
+    llm_provider: Literal["auto", "gemini", "groq", "pollinations", "ollama", "offline", "fake"] = "auto"
     llm_model: str = ""  # empty = provider default (Gemini: auto-pick newest flash model)
-    llm_timeout_seconds: float = 60.0
+    llm_timeout_seconds: float = 15.0
+    # After an AI failure, skip that provider for this many seconds.
+    llm_cooldown_seconds: float = 60.0
     llm_temperature: float = 0.1
 
     gemini_api_key: str = ""
     groq_api_key: str = ""
+    pollinations_enabled: bool = True  # used by auto; set false to skip it
+    pollinations_api_key: str = ""  # optional; without it the free public endpoint is used
+    pollinations_timeout_seconds: float = 15.0
     ollama_base_url: str = "http://localhost:11434"
 
     # Agent

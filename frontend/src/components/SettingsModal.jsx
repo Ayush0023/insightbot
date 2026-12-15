@@ -4,8 +4,8 @@ import { useApp } from '../lib/AppContext'
 import { api, DEMO } from '../lib/api'
 import { CopyButton, Modal, Spinner } from './Common'
 
-const ENV = `LLM_PROVIDER=gemini
-GEMINI_API_KEY=paste-your-key-here`
+const ENV = `LLM_PROVIDER=auto
+GROQ_API_KEY=paste-your-free-key-here`
 
 export default function SettingsModal({ onClose }) {
   const { llm, refreshLlm, themePref, setThemePref, showSql, setShowSql } = useApp()
@@ -50,7 +50,7 @@ export default function SettingsModal({ onClose }) {
                   <li>Open <code>backend/.env</code> and set:</li>
                 </ol>
                 <div className="sql-block"><pre className="sql">{ENV}</pre><div className="sql-tools"><CopyButton text={ENV} /></div></div>
-                <span className="muted small">Restart the backend, then press Test connection. Groq and local Ollama work too, see the README.</span>
+                <span className="muted small">Restart the backend, then press Test connection. Without a key it uses the free Pollinations AI, and offline rules if that is busy. Gemini and local Ollama work too, see the README.</span>
               </div>
             )}
           </>

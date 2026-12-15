@@ -177,6 +177,19 @@ class SQLAgent:
                                        state["sql"], state["problem"], state.get("tried", [])),
                 system=prompts.SYSTEM)
         except LLMError as exc:
+            # The AI is unavailable right now: try the offline rules before giving up.
+            try:
+                out = RuleSQLWriter(meta, self.con, today=self.today).write(state["question"])
+            except RulesError:
+                out = None
+            if out and out["sql"] not in state.get("tried", []):
+                note = f"AI unavailable ({exc.message}). Used offline rules."
+                update.update({"mode": "rules", "sql": out["sql"], "tried": [*state.get("tried", []), out["sql"]],
+                               "assumptions": out["assumptions"], "chart_hint": "auto",
+                               "notes": [*state.get("notes", []), note],
+                               "steps": _step(state, "fix", "Fixed SQL", "warning",
+                                              "AI unavailable, used offline rules", t0, sql=out["sql"])})
+                return update
             update.update({"status": "error",
                            "error": {"message": f"Couldn't fix the query: {exc.message}", "hint": exc.hint,
                                      "stage": "fix"},
@@ -275,7 +288,7 @@ class SQLAgent:
             "question": question.strip(),
             "status": status,
             "mode": final.get("mode", "rules"),
-            "provider": self.llm.name if final.get("mode") == "ai" else "offline",
+            "provider": (getattr(self.llm, "last_used", "") or self.llm.name) if final.get("mode") == "ai" else "offline",
             "model": self.llm.model if final.get("mode") == "ai" else "",
             "sql": final.get("sql", ""),
             "attempts": final.get("attempts", 0),
