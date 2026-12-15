@@ -1,0 +1,26 @@
+{
+  "today": "2026-12-15",
+  "note": "Gold SQL is the correct answer written by hand. The eval runs the agent's SQL and the gold SQL on the same data and compares the results (execution accuracy).",
+  "items": [
+    {"id": "s1", "sample": "sales_2026.csv", "question": "Kitne orders hain?", "gold": "SELECT COUNT(*) FROM sales_2026"},
+    {"id": "s2", "sample": "sales_2026.csv", "question": "Pichhle mahine sabse zyada kis product ki sale hui?", "gold": "SELECT product_name, SUM(quantity*unit_price) AS revenue FROM sales_2026 WHERE order_date >= DATE '2026-11-01' AND order_date < DATE '2026-12-01' GROUP BY 1 ORDER BY 2 DESC LIMIT 1"},
+    {"id": "s3", "sample": "sales_2026.csv", "question": "City wise total sales", "gold": "SELECT city, SUM(quantity*unit_price) FROM sales_2026 GROUP BY 1"},
+    {"id": "s4", "sample": "sales_2026.csv", "question": "Monthly sale trend dikhao", "gold": "SELECT strftime(order_date, '%Y-%m') AS m, SUM(quantity*unit_price) FROM sales_2026 GROUP BY 1 ORDER BY 1"},
+    {"id": "s5", "sample": "sales_2026.csv", "question": "UPI se kitne orders aaye?", "gold": "SELECT COUNT(*) FROM sales_2026 WHERE payment_mode = 'UPI'"},
+    {"id": "s6", "sample": "sales_2026.csv", "question": "Which city has the lowest sales?", "gold": "SELECT city, SUM(quantity*unit_price) FROM sales_2026 GROUP BY 1 ORDER BY 2 ASC LIMIT 1"},
+    {"id": "s7", "sample": "sales_2026.csv", "question": "Average unit price by category", "gold": "SELECT category, ROUND(AVG(unit_price), 2) FROM sales_2026 GROUP BY 1"},
+    {"id": "s8", "sample": "sales_2026.csv", "question": "Top 3 products by quantity sold", "gold": "SELECT product_name, SUM(quantity) FROM sales_2026 GROUP BY 1 ORDER BY 2 DESC LIMIT 3"},
+    {"id": "s9", "sample": "sales_2026.csv", "question": "Delhi mein total kitni sale hui?", "gold": "SELECT SUM(quantity*unit_price) FROM sales_2026 WHERE city = 'Delhi'"},
+    {"id": "s10", "sample": "sales_2026.csv", "question": "March 2026 ki total revenue kitni thi?", "gold": "SELECT SUM(quantity*unit_price) FROM sales_2026 WHERE order_date >= DATE '2026-03-01' AND order_date < DATE '2026-04-01'"},
+    {"id": "s11", "sample": "sales_2026.csv", "question": "Har payment mode mein kitne orders hain?", "gold": "SELECT payment_mode, COUNT(*) FROM sales_2026 GROUP BY 1"},
+    {"id": "m1", "sample": "students_marks.csv", "question": "Subject wise average marks", "gold": "SELECT subject, ROUND(AVG(marks), 2) FROM students_marks GROUP BY 1"},
+    {"id": "m2", "sample": "students_marks.csv", "question": "Kitne students ke marks 90 se zyada hain?", "gold": "SELECT COUNT(DISTINCT student_id) FROM students_marks WHERE marks > 90"},
+    {"id": "m3", "sample": "students_marks.csv", "question": "Maths mein sabse zyada marks kitne hain?", "gold": "SELECT MAX(marks) FROM students_marks WHERE subject = 'Maths'"},
+    {"id": "m4", "sample": "students_marks.csv", "question": "Kis section ka average sabse accha hai?", "gold": "SELECT section, ROUND(AVG(marks), 2) FROM students_marks GROUP BY 1 ORDER BY 2 DESC LIMIT 1"},
+    {"id": "h1", "sample": "company_hr.xlsx", "question": "Department wise average salary", "gold": "SELECT d.department, ROUND(AVG(e.salary), 2) FROM employees e JOIN departments d USING (dept_id) GROUP BY 1"},
+    {"id": "h2", "sample": "company_hr.xlsx", "question": "Kitne employees remote kaam karte hain?", "gold": "SELECT COUNT(*) FROM employees WHERE work_mode = 'Remote'"},
+    {"id": "h3", "sample": "company_hr.xlsx", "question": "Highest salary kitni hai?", "gold": "SELECT MAX(salary) FROM employees"},
+    {"id": "h4", "sample": "company_hr.xlsx", "question": "Engineering department mein kitne employees hain?", "gold": "SELECT COUNT(*) FROM employees e JOIN departments d USING (dept_id) WHERE d.department = 'Engineering'"},
+    {"id": "h5", "sample": "company_hr.xlsx", "question": "Work mode wise employee count", "gold": "SELECT work_mode, COUNT(*) FROM employees GROUP BY 1"}
+  ]
+}

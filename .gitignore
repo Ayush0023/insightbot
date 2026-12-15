@@ -1,0 +1,25 @@
+# Secrets: never commit these
+.env
+.env.local
+!.env.example
+!frontend/.env.demo
+
+# Data and caches
+backend/data/
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Frontend
+node_modules/
+dist/
+dist-demo/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

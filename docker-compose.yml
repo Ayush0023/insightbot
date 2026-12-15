@@ -1,0 +1,9 @@
+# Run everything on your laptop: docker compose up --build  then open http://localhost:8000
+services:
+  app:
+    build: .
+    ports: ["8000:8000"]
+    env_file: backend/.env
+    volumes: [appdata:/app/data]
+volumes:
+  appdata:

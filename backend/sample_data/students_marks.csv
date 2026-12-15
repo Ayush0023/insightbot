@@ -1,0 +1,421 @@
+Student ID,Student Name,Section,Subject,Marks,Attendance %
+S001,Kabir Khan,10-A,Maths,73,99.0
+S001,Kabir Khan,10-A,Science,73,99.0
+S001,Kabir Khan,10-A,English,59,99.0
+S001,Kabir Khan,10-A,Hindi,87,99.0
+S001,Kabir Khan,10-A,Social Science,83,99.0
+S001,Kabir Khan,10-A,Computer,70,99.0
+S002,Nisha Sharma,10-B,Maths,63,87.4
+S002,Nisha Sharma,10-B,Science,65,87.4
+S002,Nisha Sharma,10-B,English,73,87.4
+S002,Nisha Sharma,10-B,Hindi,85,87.4
+S002,Nisha Sharma,10-B,Social Science,96,87.4
+S002,Nisha Sharma,10-B,Computer,86,87.4
+S003,Yash Mishra,10-C,Maths,55,75.0
+S003,Yash Mishra,10-C,Science,57,75.0
+S003,Yash Mishra,10-C,English,54,75.0
+S003,Yash Mishra,10-C,Hindi,66,75.0
+S003,Yash Mishra,10-C,Social Science,65,75.0
+S003,Yash Mishra,10-C,Computer,72,75.0
+S004,Riya Gupta,10-A,Maths,67,78.8
+S004,Riya Gupta,10-A,Science,75,78.8
+S004,Riya Gupta,10-A,English,71,78.8
+S004,Riya Gupta,10-A,Hindi,75,78.8
+S004,Riya Gupta,10-A,Social Science,56,78.8
+S004,Riya Gupta,10-A,Computer,63,78.8
+S005,Isha Singh,10-B,Maths,90,78.9
+S005,Isha Singh,10-B,Science,99,78.9
+S005,Isha Singh,10-B,English,82,78.9
+S005,Isha Singh,10-B,Hindi,100,78.9
+S005,Isha Singh,10-B,Social Science,89,78.9
+S005,Isha Singh,10-B,Computer,100,78.9
+S006,Riya Agarwal,10-C,Maths,64,72.5
+S006,Riya Agarwal,10-C,Science,72,72.5
+S006,Riya Agarwal,10-C,English,87,72.5
+S006,Riya Agarwal,10-C,Hindi,75,72.5
+S006,Riya Agarwal,10-C,Social Science,75,72.5
+S006,Riya Agarwal,10-C,Computer,84,72.5
+S007,Karan Singh,10-A,Maths,82,96.9
+S007,Karan Singh,10-A,Science,97,96.9
+S007,Karan Singh,10-A,English,89,96.9
+S007,Karan Singh,10-A,Hindi,82,96.9
+S007,Karan Singh,10-A,Social Science,91,96.9
+S007,Karan Singh,10-A,Computer,88,96.9
+S008,Yash Jain,10-B,Maths,49,79.6
+S008,Yash Jain,10-B,Science,52,79.6
+S008,Yash Jain,10-B,English,40,79.6
+S008,Yash Jain,10-B,Hindi,57,79.6
+S008,Yash Jain,10-B,Social Science,68,79.6
+S008,Yash Jain,10-B,Computer,74,79.6
+S009,Ishaan Khan,10-C,Maths,73,95.7
+S009,Ishaan Khan,10-C,Science,100,95.7
+S009,Ishaan Khan,10-C,English,91,95.7
+S009,Ishaan Khan,10-C,Hindi,93,95.7
+S009,Ishaan Khan,10-C,Social Science,77,95.7
+S009,Ishaan Khan,10-C,Computer,92,95.7
+S010,Yash Singh,10-A,Maths,49,87.8
+S010,Yash Singh,10-A,Science,66,87.8
+S010,Yash Singh,10-A,English,81,87.8
+S010,Yash Singh,10-A,Hindi,79,87.8
+S010,Yash Singh,10-A,Social Science,66,87.8
+S010,Yash Singh,10-A,Computer,76,87.8
+S011,Rohan Sharma,10-B,Maths,58,78.3
+S011,Rohan Sharma,10-B,Science,80,78.3
+S011,Rohan Sharma,10-B,English,81,78.3
+S011,Rohan Sharma,10-B,Hindi,90,78.3
+S011,Rohan Sharma,10-B,Social Science,79,78.3
+S011,Rohan Sharma,10-B,Computer,89,78.3
+S012,Kavya Sharma,10-C,Maths,40,74.9
+S012,Kavya Sharma,10-C,Science,56,74.9
+S012,Kavya Sharma,10-C,English,60,74.9
+S012,Kavya Sharma,10-C,Hindi,62,74.9
+S012,Kavya Sharma,10-C,Social Science,48,74.9
+S012,Kavya Sharma,10-C,Computer,60,74.9
+S013,Kabir Mishra,10-A,Maths,89,84.0
+S013,Kabir Mishra,10-A,Science,76,84.0
+S013,Kabir Mishra,10-A,English,83,84.0
+S013,Kabir Mishra,10-A,Hindi,68,84.0
+S013,Kabir Mishra,10-A,Social Science,73,84.0
+S013,Kabir Mishra,10-A,Computer,86,84.0
+S014,Diya Mishra,10-B,Maths,71,77.7
+S014,Diya Mishra,10-B,Science,83,77.7
+S014,Diya Mishra,10-B,English,61,77.7
+S014,Diya Mishra,10-B,Hindi,74,77.7
+S014,Diya Mishra,10-B,Social Science,74,77.7
+S014,Diya Mishra,10-B,Computer,72,77.7
+S015,Karan Chauhan,10-C,Maths,69,84.9
+S015,Karan Chauhan,10-C,Science,69,84.9
+S015,Karan Chauhan,10-C,English,68,84.9
+S015,Karan Chauhan,10-C,Hindi,67,84.9
+S015,Karan Chauhan,10-C,Social Science,62,84.9
+S015,Karan Chauhan,10-C,Computer,73,84.9
+S016,Diya Chauhan,10-A,Maths,54,79.6
+S016,Diya Chauhan,10-A,Science,61,79.6
+S016,Diya Chauhan,10-A,English,78,79.6
+S016,Diya Chauhan,10-A,Hindi,71,79.6
+S016,Diya Chauhan,10-A,Social Science,70,79.6
+S016,Diya Chauhan,10-A,Computer,72,79.6
+S017,Sneha Verma,10-B,Maths,100,94.2
+S017,Sneha Verma,10-B,Science,84,94.2
+S017,Sneha Verma,10-B,English,100,94.2
+S017,Sneha Verma,10-B,Hindi,100,94.2
+S017,Sneha Verma,10-B,Social Science,100,94.2
+S017,Sneha Verma,10-B,Computer,89,94.2
+S018,Arjun Mishra,10-C,Maths,71,82.6
+S018,Arjun Mishra,10-C,Science,90,82.6
+S018,Arjun Mishra,10-C,English,69,82.6
+S018,Arjun Mishra,10-C,Hindi,78,82.6
+S018,Arjun Mishra,10-C,Social Science,80,82.6
+S018,Arjun Mishra,10-C,Computer,95,82.6
+S019,Meera Sharma,10-A,Maths,60,87.1
+S019,Meera Sharma,10-A,Science,79,87.1
+S019,Meera Sharma,10-A,English,76,87.1
+S019,Meera Sharma,10-A,Hindi,66,87.1
+S019,Meera Sharma,10-A,Social Science,73,87.1
+S019,Meera Sharma,10-A,Computer,76,87.1
+S020,Yash Chauhan,10-B,Maths,74,78.1
+S020,Yash Chauhan,10-B,Science,73,78.1
+S020,Yash Chauhan,10-B,English,60,78.1
+S020,Yash Chauhan,10-B,Hindi,73,78.1
+S020,Yash Chauhan,10-B,Social Science,71,78.1
+S020,Yash Chauhan,10-B,Computer,60,78.1
+S021,Ananya Verma,10-C,Maths,66,87.9
+S021,Ananya Verma,10-C,Science,78,87.9
+S021,Ananya Verma,10-C,English,69,87.9
+S021,Ananya Verma,10-C,Hindi,79,87.9
+S021,Ananya Verma,10-C,Social Science,71,87.9
+S021,Ananya Verma,10-C,Computer,75,87.9
+S022,Dev Yadav,10-A,Maths,62,86.4
+S022,Dev Yadav,10-A,Science,58,86.4
+S022,Dev Yadav,10-A,English,54,86.4
+S022,Dev Yadav,10-A,Hindi,73,86.4
+S022,Dev Yadav,10-A,Social Science,65,86.4
+S022,Dev Yadav,10-A,Computer,69,86.4
+S023,Pooja Verma,10-B,Maths,45,88.7
+S023,Pooja Verma,10-B,Science,83,88.7
+S023,Pooja Verma,10-B,English,47,88.7
+S023,Pooja Verma,10-B,Hindi,78,88.7
+S023,Pooja Verma,10-B,Social Science,72,88.7
+S023,Pooja Verma,10-B,Computer,61,88.7
+S024,Meera Mishra,10-C,Maths,47,74.5
+S024,Meera Mishra,10-C,Science,30,74.5
+S024,Meera Mishra,10-C,English,46,74.5
+S024,Meera Mishra,10-C,Hindi,28,74.5
+S024,Meera Mishra,10-C,Social Science,33,74.5
+S024,Meera Mishra,10-C,Computer,42,74.5
+S025,Arjun Sharma,10-A,Maths,51,93.3
+S025,Arjun Sharma,10-A,Science,85,93.3
+S025,Arjun Sharma,10-A,English,77,93.3
+S025,Arjun Sharma,10-A,Hindi,83,93.3
+S025,Arjun Sharma,10-A,Social Science,80,93.3
+S025,Arjun Sharma,10-A,Computer,93,93.3
+S026,Karan Agarwal,10-B,Maths,98,85.1
+S026,Karan Agarwal,10-B,Science,71,85.1
+S026,Karan Agarwal,10-B,English,100,85.1
+S026,Karan Agarwal,10-B,Hindi,82,85.1
+S026,Karan Agarwal,10-B,Social Science,83,85.1
+S026,Karan Agarwal,10-B,Computer,78,85.1
+S027,Rohan Mishra,10-C,Maths,89,86.4
+S027,Rohan Mishra,10-C,Science,89,86.4
+S027,Rohan Mishra,10-C,English,98,86.4
+S027,Rohan Mishra,10-C,Hindi,96,86.4
+S027,Rohan Mishra,10-C,Social Science,84,86.4
+S027,Rohan Mishra,10-C,Computer,94,86.4
+S028,Priya Mishra,10-A,Maths,76,83.4
+S028,Priya Mishra,10-A,Science,64,83.4
+S028,Priya Mishra,10-A,English,61,83.4
+S028,Priya Mishra,10-A,Hindi,75,83.4
+S028,Priya Mishra,10-A,Social Science,67,83.4
+S028,Priya Mishra,10-A,Computer,76,83.4
+S029,Arjun Agarwal,10-B,Maths,87,90.0
+S029,Arjun Agarwal,10-B,Science,84,90.0
+S029,Arjun Agarwal,10-B,English,91,90.0
+S029,Arjun Agarwal,10-B,Hindi,73,90.0
+S029,Arjun Agarwal,10-B,Social Science,88,90.0
+S029,Arjun Agarwal,10-B,Computer,96,90.0
+S030,Diya Khan,10-C,Maths,48,72.1
+S030,Diya Khan,10-C,Science,42,72.1
+S030,Diya Khan,10-C,English,62,72.1
+S030,Diya Khan,10-C,Hindi,59,72.1
+S030,Diya Khan,10-C,Social Science,60,72.1
+S030,Diya Khan,10-C,Computer,76,72.1
+S031,Nisha Jain,10-A,Maths,43,88.1
+S031,Nisha Jain,10-A,Science,74,88.1
+S031,Nisha Jain,10-A,English,61,88.1
+S031,Nisha Jain,10-A,Hindi,64,88.1
+S031,Nisha Jain,10-A,Social Science,75,88.1
+S031,Nisha Jain,10-A,Computer,78,88.1
+S032,Nisha Verma,10-B,Maths,50,86.5
+S032,Nisha Verma,10-B,Science,71,86.5
+S032,Nisha Verma,10-B,English,55,86.5
+S032,Nisha Verma,10-B,Hindi,56,86.5
+S032,Nisha Verma,10-B,Social Science,50,86.5
+S032,Nisha Verma,10-B,Computer,29,86.5
+S033,Priya Chauhan,10-C,Maths,62,76.7
+S033,Priya Chauhan,10-C,Science,69,76.7
+S033,Priya Chauhan,10-C,English,60,76.7
+S033,Priya Chauhan,10-C,Hindi,84,76.7
+S033,Priya Chauhan,10-C,Social Science,56,76.7
+S033,Priya Chauhan,10-C,Computer,58,76.7
+S034,Aarav Singh,10-A,Maths,79,92.1
+S034,Aarav Singh,10-A,Science,70,92.1
+S034,Aarav Singh,10-A,English,89,92.1
+S034,Aarav Singh,10-A,Hindi,80,92.1
+S034,Aarav Singh,10-A,Social Science,69,92.1
+S034,Aarav Singh,10-A,Computer,72,92.1
+S035,Karan Sharma,10-B,Maths,84,91.1
+S035,Karan Sharma,10-B,Science,91,91.1
+S035,Karan Sharma,10-B,English,89,91.1
+S035,Karan Sharma,10-B,Hindi,81,91.1
+S035,Karan Sharma,10-B,Social Science,92,91.1
+S035,Karan Sharma,10-B,Computer,87,91.1
+S036,Meera Agarwal,10-C,Maths,56,60.1
+S036,Meera Agarwal,10-C,Science,64,60.1
+S036,Meera Agarwal,10-C,English,56,60.1
+S036,Meera Agarwal,10-C,Hindi,52,60.1
+S036,Meera Agarwal,10-C,Social Science,49,60.1
+S036,Meera Agarwal,10-C,Computer,56,60.1
+S037,Dev Verma,10-A,Maths,81,97.4
+S037,Dev Verma,10-A,Science,78,97.4
+S037,Dev Verma,10-A,English,72,97.4
+S037,Dev Verma,10-A,Hindi,73,97.4
+S037,Dev Verma,10-A,Social Science,81,97.4
+S037,Dev Verma,10-A,Computer,71,97.4
+S038,Kabir Chauhan,10-B,Maths,69,81.4
+S038,Kabir Chauhan,10-B,Science,64,81.4
+S038,Kabir Chauhan,10-B,English,75,81.4
+S038,Kabir Chauhan,10-B,Hindi,92,81.4
+S038,Kabir Chauhan,10-B,Social Science,86,81.4
+S038,Kabir Chauhan,10-B,Computer,78,81.4
+S039,Rohan Verma,10-C,Maths,70,69.4
+S039,Rohan Verma,10-C,Science,96,69.4
+S039,Rohan Verma,10-C,English,81,69.4
+S039,Rohan Verma,10-C,Hindi,70,69.4
+S039,Rohan Verma,10-C,Social Science,88,69.4
+S039,Rohan Verma,10-C,Computer,100,69.4
+S040,Yash Gupta,10-A,Maths,63,88.8
+S040,Yash Gupta,10-A,Science,72,88.8
+S040,Yash Gupta,10-A,English,70,88.8
+S040,Yash Gupta,10-A,Hindi,62,88.8
+S040,Yash Gupta,10-A,Social Science,75,88.8
+S040,Yash Gupta,10-A,Computer,65,88.8
+S041,Sneha Chauhan,10-B,Maths,45,87.4
+S041,Sneha Chauhan,10-B,Science,64,87.4
+S041,Sneha Chauhan,10-B,English,56,87.4
+S041,Sneha Chauhan,10-B,Hindi,58,87.4
+S041,Sneha Chauhan,10-B,Social Science,60,87.4
+S041,Sneha Chauhan,10-B,Computer,55,87.4
+S042,Pooja Yadav,10-C,Maths,44,74.8
+S042,Pooja Yadav,10-C,Science,62,74.8
+S042,Pooja Yadav,10-C,English,47,74.8
+S042,Pooja Yadav,10-C,Hindi,61,74.8
+S042,Pooja Yadav,10-C,Social Science,58,74.8
+S042,Pooja Yadav,10-C,Computer,63,74.8
+S043,Vivaan Yadav,10-A,Maths,65,82.3
+S043,Vivaan Yadav,10-A,Science,56,82.3
+S043,Vivaan Yadav,10-A,English,60,82.3
+S043,Vivaan Yadav,10-A,Hindi,64,82.3
+S043,Vivaan Yadav,10-A,Social Science,73,82.3
+S043,Vivaan Yadav,10-A,Computer,70,82.3
+S044,Diya Gupta,10-B,Maths,87,98.1
+S044,Diya Gupta,10-B,Science,96,98.1
+S044,Diya Gupta,10-B,English,100,98.1
+S044,Diya Gupta,10-B,Hindi,85,98.1
+S044,Diya Gupta,10-B,Social Science,96,98.1
+S044,Diya Gupta,10-B,Computer,67,98.1
+S045,Isha Verma,10-C,Maths,63,88.6
+S045,Isha Verma,10-C,Science,78,88.6
+S045,Isha Verma,10-C,English,81,88.6
+S045,Isha Verma,10-C,Hindi,76,88.6
+S045,Isha Verma,10-C,Social Science,78,88.6
+S045,Isha Verma,10-C,Computer,75,88.6
+S046,Kavya Gupta,10-A,Maths,71,81.6
+S046,Kavya Gupta,10-A,Science,95,81.6
+S046,Kavya Gupta,10-A,English,63,81.6
+S046,Kavya Gupta,10-A,Hindi,91,81.6
+S046,Kavya Gupta,10-A,Social Science,67,81.6
+S046,Kavya Gupta,10-A,Computer,81,81.6
+S047,Pooja Agarwal,10-B,Maths,76,90.5
+S047,Pooja Agarwal,10-B,Science,84,90.5
+S047,Pooja Agarwal,10-B,English,83,90.5
+S047,Pooja Agarwal,10-B,Hindi,90,90.5
+S047,Pooja Agarwal,10-B,Social Science,52,90.5
+S047,Pooja Agarwal,10-B,Computer,100,90.5
+S048,Vivaan Agarwal,10-C,Maths,49,78.9
+S048,Vivaan Agarwal,10-C,Science,64,78.9
+S048,Vivaan Agarwal,10-C,English,69,78.9
+S048,Vivaan Agarwal,10-C,Hindi,67,78.9
+S048,Vivaan Agarwal,10-C,Social Science,48,78.9
+S048,Vivaan Agarwal,10-C,Computer,74,78.9
+S049,Isha Sharma,10-A,Maths,63,80.0
+S049,Isha Sharma,10-A,Science,53,80.0
+S049,Isha Sharma,10-A,English,54,80.0
+S049,Isha Sharma,10-A,Hindi,40,80.0
+S049,Isha Sharma,10-A,Social Science,65,80.0
+S049,Isha Sharma,10-A,Computer,65,80.0
+S050,Priya Singh,10-B,Maths,67,87.4
+S050,Priya Singh,10-B,Science,71,87.4
+S050,Priya Singh,10-B,English,60,87.4
+S050,Priya Singh,10-B,Hindi,74,87.4
+S050,Priya Singh,10-B,Social Science,69,87.4
+S050,Priya Singh,10-B,Computer,89,87.4
+S051,Priya Jain,10-C,Maths,80,68.7
+S051,Priya Jain,10-C,Science,96,68.7
+S051,Priya Jain,10-C,English,85,68.7
+S051,Priya Jain,10-C,Hindi,87,68.7
+S051,Priya Jain,10-C,Social Science,93,68.7
+S051,Priya Jain,10-C,Computer,90,68.7
+S052,Dev Sharma,10-A,Maths,85,94.1
+S052,Dev Sharma,10-A,Science,79,94.1
+S052,Dev Sharma,10-A,English,83,94.1
+S052,Dev Sharma,10-A,Hindi,96,94.1
+S052,Dev Sharma,10-A,Social Science,82,94.1
+S052,Dev Sharma,10-A,Computer,88,94.1
+S053,Priya Khan,10-B,Maths,76,81.4
+S053,Priya Khan,10-B,Science,93,81.4
+S053,Priya Khan,10-B,English,80,81.4
+S053,Priya Khan,10-B,Hindi,73,81.4
+S053,Priya Khan,10-B,Social Science,81,81.4
+S053,Priya Khan,10-B,Computer,99,81.4
+S054,Diya Yadav,10-C,Maths,64,86.8
+S054,Diya Yadav,10-C,Science,69,86.8
+S054,Diya Yadav,10-C,English,83,86.8
+S054,Diya Yadav,10-C,Hindi,78,86.8
+S054,Diya Yadav,10-C,Social Science,58,86.8
+S054,Diya Yadav,10-C,Computer,81,86.8
+S055,Diya Singh,10-A,Maths,53,89.2
+S055,Diya Singh,10-A,Science,69,89.2
+S055,Diya Singh,10-A,English,42,89.2
+S055,Diya Singh,10-A,Hindi,74,89.2
+S055,Diya Singh,10-A,Social Science,47,89.2
+S055,Diya Singh,10-A,Computer,74,89.2
+S056,Kabir Jain,10-B,Maths,65,79.1
+S056,Kabir Jain,10-B,Science,63,79.1
+S056,Kabir Jain,10-B,English,57,79.1
+S056,Kabir Jain,10-B,Hindi,70,79.1
+S056,Kabir Jain,10-B,Social Science,84,79.1
+S056,Kabir Jain,10-B,Computer,78,79.1
+S057,Meera Khan,10-C,Maths,59,79.5
+S057,Meera Khan,10-C,Science,62,79.5
+S057,Meera Khan,10-C,English,72,79.5
+S057,Meera Khan,10-C,Hindi,56,79.5
+S057,Meera Khan,10-C,Social Science,60,79.5
+S057,Meera Khan,10-C,Computer,56,79.5
+S058,Riya Chauhan,10-A,Maths,90,95.9
+S058,Riya Chauhan,10-A,Science,86,95.9
+S058,Riya Chauhan,10-A,English,92,95.9
+S058,Riya Chauhan,10-A,Hindi,99,95.9
+S058,Riya Chauhan,10-A,Social Science,82,95.9
+S058,Riya Chauhan,10-A,Computer,100,95.9
+S059,Dev Jain,10-B,Maths,54,86.6
+S059,Dev Jain,10-B,Science,63,86.6
+S059,Dev Jain,10-B,English,68,86.6
+S059,Dev Jain,10-B,Hindi,71,86.6
+S059,Dev Jain,10-B,Social Science,55,86.6
+S059,Dev Jain,10-B,Computer,86,86.6
+S060,Aditya Singh,10-C,Maths,49,65.3
+S060,Aditya Singh,10-C,Science,61,65.3
+S060,Aditya Singh,10-C,English,55,65.3
+S060,Aditya Singh,10-C,Hindi,57,65.3
+S060,Aditya Singh,10-C,Social Science,67,65.3
+S060,Aditya Singh,10-C,Computer,64,65.3
+S061,Diya Verma,10-A,Maths,66,95.7
+S061,Diya Verma,10-A,Science,47,95.7
+S061,Diya Verma,10-A,English,56,95.7
+S061,Diya Verma,10-A,Hindi,75,95.7
+S061,Diya Verma,10-A,Social Science,66,95.7
+S061,Diya Verma,10-A,Computer,82,95.7
+S062,Diya Sharma,10-B,Maths,54,83.3
+S062,Diya Sharma,10-B,Science,71,83.3
+S062,Diya Sharma,10-B,English,70,83.3
+S062,Diya Sharma,10-B,Hindi,65,83.3
+S062,Diya Sharma,10-B,Social Science,73,83.3
+S062,Diya Sharma,10-B,Computer,81,83.3
+S063,Ishaan Agarwal,10-C,Maths,81,91.4
+S063,Ishaan Agarwal,10-C,Science,69,91.4
+S063,Ishaan Agarwal,10-C,English,67,91.4
+S063,Ishaan Agarwal,10-C,Hindi,80,91.4
+S063,Ishaan Agarwal,10-C,Social Science,78,91.4
+S063,Ishaan Agarwal,10-C,Computer,75,91.4
+S064,Kabir Sharma,10-A,Maths,44,87.8
+S064,Kabir Sharma,10-A,Science,52,87.8
+S064,Kabir Sharma,10-A,English,46,87.8
+S064,Kabir Sharma,10-A,Hindi,64,87.8
+S064,Kabir Sharma,10-A,Social Science,70,87.8
+S064,Kabir Sharma,10-A,Computer,65,87.8
+S065,Sneha Khan,10-B,Maths,39,73.9
+S065,Sneha Khan,10-B,Science,53,73.9
+S065,Sneha Khan,10-B,English,68,73.9
+S065,Sneha Khan,10-B,Hindi,40,73.9
+S065,Sneha Khan,10-B,Social Science,42,73.9
+S065,Sneha Khan,10-B,Computer,68,73.9
+S066,Arjun Jain,10-C,Maths,74,93.3
+S066,Arjun Jain,10-C,Science,72,93.3
+S066,Arjun Jain,10-C,English,89,93.3
+S066,Arjun Jain,10-C,Hindi,65,93.3
+S066,Arjun Jain,10-C,Social Science,90,93.3
+S066,Arjun Jain,10-C,Computer,76,93.3
+S067,Dev Singh,10-A,Maths,70,83.0
+S067,Dev Singh,10-A,Science,84,83.0
+S067,Dev Singh,10-A,English,67,83.0
+S067,Dev Singh,10-A,Hindi,75,83.0
+S067,Dev Singh,10-A,Social Science,87,83.0
+S067,Dev Singh,10-A,Computer,65,83.0
+S068,Pooja Gupta,10-B,Maths,64,74.6
+S068,Pooja Gupta,10-B,Science,63,74.6
+S068,Pooja Gupta,10-B,English,62,74.6
+S068,Pooja Gupta,10-B,Hindi,58,74.6
+S068,Pooja Gupta,10-B,Social Science,58,74.6
+S068,Pooja Gupta,10-B,Computer,61,74.6
+S069,Dev Gupta,10-C,Maths,47,83.3
+S069,Dev Gupta,10-C,Science,72,83.3
+S069,Dev Gupta,10-C,English,50,83.3
+S069,Dev Gupta,10-C,Hindi,46,83.3
+S069,Dev Gupta,10-C,Social Science,41,83.3
+S069,Dev Gupta,10-C,Computer,58,83.3
+S070,Pooja Sharma,10-A,Maths,55,79.8
+S070,Pooja Sharma,10-A,Science,52,79.8
+S070,Pooja Sharma,10-A,English,52,79.8
+S070,Pooja Sharma,10-A,Hindi,55,79.8
+S070,Pooja Sharma,10-A,Social Science,38,79.8
+S070,Pooja Sharma,10-A,Computer,52,79.8
