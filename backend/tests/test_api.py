@@ -75,3 +75,29 @@ def test_custom_sql(client):
 def test_missing_things_404(client):
     assert client.post("/api/ask", json={"dataset_id": "abc", "question": "hi"}).status_code == 404
     assert client.get("/api/cells/zzz/csv").status_code == 404
+
+
+def test_each_visitor_sees_only_their_own_data(client):
+    a, b = {"X-Visitor-Id": "visitor-aaaa1111"}, {"X-Visitor-Id": "visitor-bbbb2222"}
+    csv = b"Name,Score\nAsha,10\nRavi,20\n"
+    ds = client.post("/api/datasets", files={"file": ("scores.csv", csv, "text/csv")}, headers=a).json()
+    assert [d["id"] for d in client.get("/api/datasets", headers=a).json()] == [ds["id"]]
+    assert client.get("/api/datasets", headers=b).json() == []
+    for r in (client.get(f"/api/datasets/{ds['id']}", headers=b),
+              client.get(f"/api/datasets/{ds['id']}/preview", headers=b),
+              client.patch(f"/api/datasets/{ds['id']}", json={"name": "x"}, headers=b),
+              client.delete(f"/api/datasets/{ds['id']}", headers=b),
+              client.get(f"/api/datasets/{ds['id']}/cells", headers=b),
+              client.post("/api/ask", json={"dataset_id": ds["id"], "question": "total score"}, headers=b)):
+        assert r.status_code == 404
+    cell = client.post("/api/ask", json={"dataset_id": ds["id"], "question": "total score"}, headers=a).json()
+    assert client.delete(f"/api/cells/{cell['id']}", headers=b).status_code == 404
+    # Each visitor gets their own copy of a sample.
+    sa = client.post("/api/samples/sales", headers=a).json()
+    sb = client.post("/api/samples/sales", headers=b).json()
+    assert sa["id"] != sb["id"]
+    assert client.get("/api/datasets", headers=a).status_code == 200
+
+
+def test_bad_visitor_id_is_rejected(client):
+    assert client.get("/api/datasets", headers={"X-Visitor-Id": "bad id!"}).status_code == 400

@@ -207,7 +207,8 @@ class DatasetStore:
         self._lock = threading.Lock()
 
     # ---- create -----------------------------------------------------------------------
-    def create(self, filename: str, raw: bytes, display_name: str | None = None, sample: str | None = None) -> dict:
+    def create(self, filename: str, raw: bytes, display_name: str | None = None, sample: str | None = None,
+               owner: str = "") -> dict:
         settings = get_settings()
         if len(raw) > settings.max_upload_mb * 1024 * 1024:
             raise DatasetError(f"File is larger than {settings.max_upload_mb} MB.")
@@ -233,6 +234,7 @@ class DatasetStore:
             "filename": Path(filename).name,
             "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "sample": sample,
+            "owner": owner,
             "size_bytes": len(raw),
             "tables": tables,
         }

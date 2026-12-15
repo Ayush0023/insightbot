@@ -4,12 +4,13 @@ from __future__ import annotations
 from pathlib import Path
 
 import duckdb
-from fastapi import APIRouter, File, HTTPException, Query, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
 from pydantic import BaseModel, Field
 
 from ..config import get_settings
 from ..datasets import DatasetError, get_store
 from ..notebook import get_notebook
+from ..owner import get_owner
 from ..sql_safety import run_query
 from ..suggestions import suggest
 
@@ -26,11 +27,18 @@ class RenameIn(BaseModel):
     name: str = Field(min_length=1, max_length=120)
 
 
-def _meta_or_404(ds_id: str) -> dict:
+def owned_meta(ds_id: str, owner: str) -> dict:
+    """The dataset's details, or 404 when it doesn't exist or belongs to another visitor."""
     try:
-        return get_store().get(ds_id)
+        meta = get_store().get(ds_id)
     except KeyError:
         raise HTTPException(404, "Dataset not found") from None
+    if meta.get("owner", "") != owner:
+        raise HTTPException(404, "Dataset not found")
+    return meta
+
+
+_meta_or_404 = owned_meta
 
 
 def _with_extras(meta: dict) -> dict:
@@ -39,18 +47,18 @@ def _with_extras(meta: dict) -> dict:
 
 
 @router.get("/datasets")
-def list_datasets():
-    return [_with_extras(m) for m in get_store().list()]
+def list_datasets(owner: str = Depends(get_owner)):
+    return [_with_extras(m) for m in get_store().list() if m.get("owner", "") == owner]
 
 
 @router.post("/datasets", status_code=201)
-async def upload(file: UploadFile = File(...)):
+async def upload(file: UploadFile = File(...), owner: str = Depends(get_owner)):
     limit = get_settings().max_upload_mb * 1024 * 1024
     raw = await file.read(limit + 1)
     if len(raw) > limit:
         raise HTTPException(413, f"File is larger than {get_settings().max_upload_mb} MB.")
     try:
-        meta = get_store().create(file.filename or "data.csv", raw)
+        meta = get_store().create(file.filename or "data.csv", raw, owner=owner)
     except DatasetError as exc:
         raise HTTPException(400, str(exc)) from exc
     return _with_extras(meta)
@@ -62,38 +70,39 @@ def list_samples():
 
 
 @router.post("/samples/{key}", status_code=201)
-def load_sample(key: str):
+def load_sample(key: str, owner: str = Depends(get_owner)):
     if key not in SAMPLES:
         raise HTTPException(404, "Unknown sample")
     file, name, _ = SAMPLES[key]
     for m in get_store().list():
-        if m.get("sample") == key:
+        if m.get("sample") == key and m.get("owner", "") == owner:
             return _with_extras(m)
-    meta = get_store().create(file, (SAMPLES_DIR / file).read_bytes(), display_name=name, sample=key)
+    meta = get_store().create(file, (SAMPLES_DIR / file).read_bytes(), display_name=name, sample=key, owner=owner)
     return _with_extras(meta)
 
 
 @router.get("/datasets/{ds_id}")
-def get_dataset(ds_id: str):
-    return _with_extras(_meta_or_404(ds_id))
+def get_dataset(ds_id: str, owner: str = Depends(get_owner)):
+    return _with_extras(_meta_or_404(ds_id, owner))
 
 
 @router.patch("/datasets/{ds_id}")
-def rename_dataset(ds_id: str, body: RenameIn):
-    _meta_or_404(ds_id)
+def rename_dataset(ds_id: str, body: RenameIn, owner: str = Depends(get_owner)):
+    _meta_or_404(ds_id, owner)
     return _with_extras(get_store().rename(ds_id, body.name))
 
 
 @router.delete("/datasets/{ds_id}", status_code=204)
-def delete_dataset(ds_id: str):
-    _meta_or_404(ds_id)
+def delete_dataset(ds_id: str, owner: str = Depends(get_owner)):
+    _meta_or_404(ds_id, owner)
     get_store().delete(ds_id)
     get_notebook().delete_dataset(ds_id)
 
 
 @router.get("/datasets/{ds_id}/preview")
-def preview(ds_id: str, table: str | None = None, limit: int = Query(50, ge=1, le=500), offset: int = Query(0, ge=0)):
-    meta = _meta_or_404(ds_id)
+def preview(ds_id: str, table: str | None = None, limit: int = Query(50, ge=1, le=500), offset: int = Query(0, ge=0),
+            owner: str = Depends(get_owner)):
+    meta = _meta_or_404(ds_id, owner)
     names = [t["name"] for t in meta["tables"]]
     table = table or names[0]
     if table not in names:

@@ -16,6 +16,16 @@ function messageFrom(body, status) {
   return `Request failed (${status})`
 }
 
+// No login: each browser gets a random id, so every visitor only sees their own files and questions.
+export function visitorId() {
+  let id = localStorage.getItem('ib-visitor')
+  if (!id || !/^[A-Za-z0-9_-]{8,64}$/.test(id)) {
+    id = (globalThis.crypto?.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`)
+    localStorage.setItem('ib-visitor', id)
+  }
+  return id
+}
+
 export async function request(path, { method = 'GET', body, form } = {}) {
   if (DEMO) {
     const { demoRequest } = await import('../demo/demoServer.js')
@@ -25,7 +35,7 @@ export async function request(path, { method = 'GET', body, form } = {}) {
   try {
     res = await fetch(`${BASE}${path}`, {
       method,
-      headers: form ? undefined : body ? { 'Content-Type': 'application/json' } : undefined,
+      headers: { 'X-Visitor-Id': visitorId(), ...(!form && body ? { 'Content-Type': 'application/json' } : {}) },
       body: form || (body ? JSON.stringify(body) : undefined),
     })
   } catch {

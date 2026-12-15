@@ -5,7 +5,7 @@ import csv
 import io
 
 import duckdb
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
@@ -15,6 +15,8 @@ from ..config import get_settings
 from ..datasets import get_store
 from ..llm import get_llm
 from ..notebook import get_notebook
+from ..owner import get_owner
+from .datasets import owned_meta
 from ..schema_text import table_names
 from ..sql_safety import UnsafeSQL, check_sql, run_query
 
@@ -37,15 +39,8 @@ class PinIn(BaseModel):
     pinned: bool
 
 
-def _meta(ds_id: str) -> dict:
-    try:
-        return get_store().get(ds_id)
-    except KeyError:
-        raise HTTPException(404, "Dataset not found") from None
-
-
-def run_agent(ds_id: str, question: str, use_context: bool = True) -> dict:
-    meta = _meta(ds_id)
+def run_agent(ds_id: str, question: str, use_context: bool = True, owner: str = "") -> dict:
+    meta = owned_meta(ds_id, owner)
     history = get_notebook().history(ds_id) if use_context else []
     con = get_store().connect(ds_id)
     try:
@@ -55,15 +50,15 @@ def run_agent(ds_id: str, question: str, use_context: bool = True) -> dict:
 
 
 @router.post("/ask")
-def ask(body: AskIn):
-    cell = run_agent(body.dataset_id, body.question, body.use_context)
+def ask(body: AskIn, owner: str = Depends(get_owner)):
+    cell = run_agent(body.dataset_id, body.question, body.use_context, owner)
     return get_notebook().add(body.dataset_id, cell)
 
 
 @router.post("/sql")
-def run_sql(body: SqlIn):
+def run_sql(body: SqlIn, owner: str = Depends(get_owner)):
     """Run your own SQL (read-only, same safety checks as the agent). Saved as a notebook cell."""
-    meta = _meta(body.dataset_id)
+    meta = owned_meta(body.dataset_id, owner)
     s = get_settings()
     question = body.question.strip() or "Custom SQL"
     cell = {"question": question, "mode": "manual", "provider": "you", "model": "", "attempts": 0,
@@ -88,42 +83,47 @@ def run_sql(body: SqlIn):
 
 
 @router.get("/datasets/{ds_id}/cells")
-def list_cells(ds_id: str):
-    _meta(ds_id)
+def list_cells(ds_id: str, owner: str = Depends(get_owner)):
+    owned_meta(ds_id, owner)
     return get_notebook().list(ds_id)
 
 
-def _cell(cell_id: str) -> dict:
+def _cell(cell_id: str, owner: str) -> dict:
     try:
-        return get_notebook().get(cell_id)
+        cell = get_notebook().get(cell_id)
     except KeyError:
         raise HTTPException(404, "Question not found") from None
+    try:
+        owned_meta(cell["dataset_id"], owner)
+    except HTTPException:
+        raise HTTPException(404, "Question not found") from None
+    return cell
 
 
 @router.post("/cells/{cell_id}/rerun")
-def rerun(cell_id: str):
-    old = _cell(cell_id)
+def rerun(cell_id: str, owner: str = Depends(get_owner)):
+    old = _cell(cell_id, owner)
     if old.get("mode") == "manual":
         raise HTTPException(400, "Edit and run custom SQL again instead.")
-    cell = run_agent(old["dataset_id"], old["question"], use_context=False)
+    cell = run_agent(old["dataset_id"], old["question"], use_context=False, owner=owner)
     return get_notebook().replace(cell_id, cell)
 
 
 @router.patch("/cells/{cell_id}")
-def pin(cell_id: str, body: PinIn):
-    _cell(cell_id)
+def pin(cell_id: str, body: PinIn, owner: str = Depends(get_owner)):
+    _cell(cell_id, owner)
     return get_notebook().set_pinned(cell_id, body.pinned)
 
 
 @router.delete("/cells/{cell_id}", status_code=204)
-def delete_cell(cell_id: str):
-    _cell(cell_id)
+def delete_cell(cell_id: str, owner: str = Depends(get_owner)):
+    _cell(cell_id, owner)
     get_notebook().delete(cell_id)
 
 
 @router.get("/cells/{cell_id}/csv")
-def cell_csv(cell_id: str):
-    cell = _cell(cell_id)
+def cell_csv(cell_id: str, owner: str = Depends(get_owner)):
+    cell = _cell(cell_id, owner)
     result = cell.get("result")
     if not result:
         raise HTTPException(400, "This question has no result table.")
