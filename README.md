@@ -1,5 +1,7 @@
 # InsightBot
 
+**Live demo:** https://insightbot-87x0.onrender.com
+
 An AI data analyst for spreadsheets. Upload any CSV or Excel file and ask questions in Hinglish or English, like *"pichhle mahine sabse zyada kis product ki sale hui?"*. A LangGraph agent writes SQL, checks it is read-only, runs it on DuckDB, fixes its own mistakes when the query fails or returns nothing, and gives you the answer with a chart and a short report.
 
 Free to run: the default AI is Google Gemini's free API, and Groq (free) or Ollama (local) work too. With no AI key at all it still answers common questions with a built-in rule-based SQL writer.
